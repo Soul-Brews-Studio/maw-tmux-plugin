@@ -25,6 +25,8 @@ colour codes and the JSON envelope, so switching costs nothing.
 | `ls`, `ls --json` | byte-identical to maw-rs |
 | `a`/`attach` | live-session tier: exact, unique prefix, unique substring; `--print`, `--plan-json`, `--readonly` — plan output byte-identical to maw-rs |
 | `peek` | `--lines N` (default 30), `--history` |
+| `send-key` | `<target> <key> [key...]`: key names only (Enter, C-c, Up); a word that is not a key name is refused, nothing is sent |
+| `send-escape` | `<target>`: sends Escape |
 | `ls -v` | not yet |
 | `wake`, `run`, `kill`, `hey`, `bg`, `send-*`, `work` | not yet |
 

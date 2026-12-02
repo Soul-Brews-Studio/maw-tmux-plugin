@@ -6,8 +6,9 @@ import { TmuxUnreachable } from "./src/tmux.mjs";
 import { ls } from "./src/ls.mjs";
 import { attach } from "./src/attach.mjs";
 import { peek } from "./src/peek.mjs";
+import { sendEscape, sendKey } from "./src/send-key.mjs";
 
-const VERBS = { ls, list: ls, a: attach, attach, peek };
+const VERBS = { ls, list: ls, a: attach, attach, peek, "send-key": sendKey, "send-escape": sendEscape };
 
 const HELP = `maw tmux <verb> [args] — tmux fleet verbs
 
@@ -16,6 +17,8 @@ const HELP = `maw tmux <verb> [args] — tmux fleet verbs
                                    attach a live session (switch-client inside tmux)
   peek <target> [--lines N] [--history]
                                    read a pane's output without attaching
+  send-key <target> <key> [key...] send key names (Enter, C-c, Up ...), never text
+  send-escape <target>             send Escape
 
 With 'maw default set tmux', bare 'maw ls' routes here.
 Ported from maw-rs, not forwarded to it: no maw-rs binary is required.`;
