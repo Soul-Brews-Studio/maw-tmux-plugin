@@ -1,13 +1,13 @@
 {
   "name": "tmux",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tier": "extra",
   "runtime": "bun-dev",
   "target": "js",
   "entry": "index.mjs",
   "cli": {
     "command": "tmux",
-    "help": "maw tmux <ls|a|peek> [--json] — tmux fleet verbs, ported from maw-rs and maw-js",
+    "help": "maw tmux <ls|a|peek|send-key|send-escape> [--json] — tmux fleet verbs, ported from maw-rs and maw-js",
     "interactive": true
   },
   "sdk": "^1.0.0",
