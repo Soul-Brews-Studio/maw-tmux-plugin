@@ -6,9 +6,11 @@ import { TmuxUnreachable } from "./src/tmux.mjs";
 import { ls } from "./src/ls.mjs";
 import { attach } from "./src/attach.mjs";
 import { peek } from "./src/peek.mjs";
+import { resolveVerb } from "./src/resolve-verb.mjs";
+import { hey } from "./src/hey.mjs";
 import { sendEscape, sendKey } from "./src/send-key.mjs";
 
-const VERBS = { ls, list: ls, a: attach, attach, peek, "send-key": sendKey, "send-escape": sendEscape };
+const VERBS = { ls, list: ls, a: attach, attach, peek, resolve: resolveVerb, hey, "send-key": sendKey, "send-escape": sendEscape };
 
 const HELP = `maw tmux <verb> [args] — tmux fleet verbs
 
@@ -17,6 +19,9 @@ const HELP = `maw tmux <verb> [args] — tmux fleet verbs
                                    attach a live session (switch-client inside tmux)
   peek <target> [--lines N] [--history]
                                    read a pane's output without attaching
+  resolve <target> [--json]        which live pane or session a target names; never acts
+  hey [--dry-run] <target> <text...>
+                                   type text into the pane, then Enter (--dry-run sends nothing)
   send-key <target> <key> [key...] send key names (Enter, C-c, Up ...), never text
   send-escape <target>             send Escape
 

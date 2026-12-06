@@ -1,4 +1,4 @@
-import { listPanes } from "./tmux.mjs";
+import { listPanes, tmux, TmuxUnreachable, clean } from "./tmux.mjs";
 
 // Ported from maw-rs core_impl/session_list_plan.rs so `maw ls` keeps meaning
 // what it has always meant. Thresholds, rollup and glyphs are its rules, not
@@ -80,8 +80,37 @@ export function isAgentCommand(command) {
     .includes((command || "").trim().toLowerCase());
 }
 
+// Backend contract (MAW_BACKEND_CONTRACT=1, set by the maw host when it reads
+// this answer itself): a JSON list, one object per live session, each with a
+// string id and name. A missing server is an empty list, not an error.
+export function contractRows() {
+  let sessions;
+  const windows = new Map();
+  try {
+    sessions = collectSessions();
+    for (const line of tmux(["list-windows", "-a", "-F", "#{session_name}"]).split("\n")) {
+      if (line) windows.set(line, (windows.get(line) ?? 0) + 1);
+    }
+  } catch (error) {
+    if (error instanceof TmuxUnreachable) return [];
+    throw error;
+  }
+  return sessions.map(entry => ({
+    id: clean(entry.session),
+    name: clean(entry.session),
+    windows: windows.get(entry.session) ?? 0,
+    status: entry.status,
+    panes: entry.panes.length,
+    agents: entry.panes.filter(pane => isAgentCommand(pane.command)).length,
+  }));
+}
+
 export function ls(args) {
   const json = args.includes("--json");
+  if (json && process.env.MAW_BACKEND_CONTRACT === "1") {
+    process.stdout.write(`${JSON.stringify(contractRows())}\n`);
+    return 0;
+  }
   const sessions = collectSessions();
   process.stdout.write(json ? renderJson(sessions) : renderCompact(sessions));
   return 0;
